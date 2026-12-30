@@ -1,6 +1,6 @@
 # Arrimo
 
-Sistema de gestão integrada para comércio, escritório contábil e imobiliária. No ar em https://arrimo.vercel.app
+Sistema de gestão integrada para comércio, escritório contábil e imobiliária. No ar em https://arrimo-omega.vercel.app
 
 Projeto original, com nome, textos, visual e código próprios. O levantamento de funcionalidades partiu das páginas públicas de sistemas de gestão brasileiros, como a Alterdata, sem usar código, imagens ou textos deles. Não tem vínculo com essas empresas.
 
