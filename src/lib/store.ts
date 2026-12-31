@@ -3,12 +3,13 @@ import type { Db } from './acoes.ts'
 import { demo } from './demo.ts'
 import { uid } from './util.ts'
 
+// O sistema já se chamou Arrimo. A chave continua a mesma para não perder os dados já salvos no navegador.
 const CHAVE = 'arrimo:1'
 export const TABELAS = Object.keys(demo()).filter((k) => k !== 'config')
 const ler = (): Db => { try { const t = localStorage.getItem(CHAVE); if (t) return conferir(JSON.parse(t)) } catch (e) { console.error('Dados ilegíveis, abrindo a demonstração', e) } return demo() }
 /** Um backup só entra se tiver o formato esperado. */
 export const conferir = (d: any): Db => {
-  if (!d || typeof d !== 'object' || typeof d.config?.nome !== 'string') throw Error('O arquivo não é um backup do Arrimo')
+  if (!d || typeof d !== 'object' || typeof d.config?.nome !== 'string') throw Error('O arquivo não é um backup do Carol em Dia')
   for (const t of TABELAS) { if (d[t] === undefined) d[t] = []; if (!Array.isArray(d[t])) throw Error('Backup danificado em: ' + t) }
   return d
 }

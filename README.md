@@ -1,4 +1,4 @@
-# Arrimo
+# Carol em Dia
 
 Sistema de gestão integrada para comércio, escritório contábil e imobiliária. No ar em https://arrimo-omega.vercel.app
 

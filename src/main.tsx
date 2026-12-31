@@ -23,7 +23,7 @@ const MENU: [string, string[], Rota[]][] = [
   ['Imobiliária', [M], [['imoveis', 'Imóveis', House, () => <I.Imoveis />], ['locacao', 'Locação', KeyRound, () => <I.Locacao />], ['condominios', 'Condomínios', Building, () => <I.Condominios />], ['corretagem', 'Corretagem', Handshake, () => <I.Corretagem />], ['temporada', 'Temporada', Palmtree, () => <I.Temporada />]]],
   ['Sistema', [], [['usuarios', 'Usuários', UserCog, () => <G.Usuarios />], ['ajustes', 'Ajustes e backup', Settings, () => <G.Ajustes />]]],
 ]
-const Marca = () => <a className="marca" href="#/"><svg viewBox="0 0 32 32" aria-hidden><path d="M7 5h6v22H7z" fill="#fff" /><path d="M15 9v18h12z" fill="#f0b43c" /></svg>Arrimo</a>
+const Marca = () => <a className="marca" href="#/"><svg viewBox="0 0 32 32" aria-hidden><path d="M7 5h6v22H7z" fill="#fff" /><path d="M15 9v18h12z" fill="#f0b43c" /></svg>Carol em Dia</a>
 
 /** Avisos acima de janelas abertas: popover sobe para a camada do topo a cada mensagem. */
 const Avisos = () => { const l = useAvisos(), ref = useRef<HTMLDivElement>(null); useEffect(() => { const d = ref.current; if (d.matches(':popover-open')) d.hidePopover(); if (l.length) d.showPopover() }, [l]); return <div ref={ref} popover="manual" className="avisos" role="status" aria-live="polite">{l.map((a) => <p key={a.id} className={a.erro ? 'erro' : ''}>{a.texto}</p>)}</div> }
@@ -38,13 +38,13 @@ const App = () => {
   const db = useDb(), ler = () => location.hash.replace(/^#\/?/, ''), [rota, setRota] = useState(ler), [aberto, setAberto] = useState(false), u = db.usuarios.find((x: any) => x.nome === db.config.usuario) || db.usuarios[0]
   useEffect(() => { const f = () => { setRota(ler()); setAberto(false); scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const grupos = MENU.filter(([, perfis]) => u.perfil === 'Administrador' || perfis.includes(u.perfil)), pode = (r: string) => grupos.some(([, , l]) => l.some((x) => x[0] === r)), g = grupos.find(([, , l]) => l.some((x) => x[0] === rota)), item = g?.[2].find((x) => x[0] === rota)
-  useEffect(() => { document.title = `${item?.[1] || 'Página'} | Arrimo` }, [rota])
+  useEffect(() => { document.title = `${item?.[1] || 'Página'} | Carol em Dia` }, [rota])
   return <><a className="pular" href="#conteudo" onClick={(e) => { e.preventDefault(); const m = document.getElementById('conteudo'); m.tabIndex = -1; m.focus() }}>Pular para o conteúdo</a>
     <div className="app"><div className="menu"><Marca /><Btn tipo="icone" tit={aberto ? 'Fechar menu' : 'Abrir menu'} onClick={() => setAberto(!aberto)}>{aberto ? <X /> : <Menu />}</Btn></div>
       <aside className={'lado' + (aberto ? ' aberto' : '')}><Marca /><nav aria-label="Módulos">{grupos.map(([nome, , l]) => <details key={nome} open={nome === 'Início' || nome === g?.[0] || (u.perfil !== 'Administrador') || undefined}><summary>{nome}</summary>{l.map(([r, t, Ic]) => <a key={r} href={'#/' + r} className={r === rota ? 'on' : ''} aria-current={r === rota ? 'page' : undefined}><Ic size={17} aria-hidden />{t}</a>)}</details>)}</nav>
         <div className="quem"><label>Você está como<select value={u.nome} onChange={(e) => { const n = e.target.value; agir(`Agora como ${n}`, (d) => { d.config.usuario = n }) }}>{db.usuarios.map((x: any) => <option key={x.id} value={x.nome}>{x.nome} ({x.perfil})</option>)}</select></label></div></aside>
       <div>{db.config.demo && <div className="faixa">Dados de demonstração, gravados só neste navegador. Para usar os seus, vá em <a href="#/ajustes">Ajustes</a>.</div>}
         <Falha key={rota}>{!item ? <Pagina titulo="Página não disponível" sub="O endereço não existe ou o seu perfil não tem essa área."><a className="link" href="#/">Voltar ao painel</a></Pagina> : rota === '' ? <G.Painel pode={pode} /> : item[3]()}</Falha>
-        <footer className="demo"><img src="/domdevlabs-logo.webp" alt="DomDevLabs" /><span>Desenvolvido por DomDevLabs, <a href="mailto:domdevlabs@gmail.com">domdevlabs@gmail.com</a>. Arrimo {__VERSAO__}</span></footer></div></div><Avisos /></>
+        <footer className="demo"><img src="/domdevlabs-logo.webp" alt="DomDevLabs" /><span>Desenvolvido por DomDevLabs, <a href="mailto:domdevlabs@gmail.com">domdevlabs@gmail.com</a>. Carol em Dia {__VERSAO__}</span></footer></div></div><Avisos /></>
 }
 createRoot(document.getElementById('raiz')).render(<StrictMode><App /></StrictMode>)
